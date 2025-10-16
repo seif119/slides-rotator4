@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>عرض الشرائح الآلي</title>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #000;
+      overflow: hidden;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+<script>
+const slides = [
+  "https://tinyurl.com/h6n77h6e",
+      "https://tinyurl.com/yz2jsy5n"
+];
+
+let idx = 0;
+const delay = 5 * 60 * 1000; // 5 دقائق
+
+const iframe = document.createElement("iframe");
+iframe.src = slides[idx];
+iframe.allow = "autoplay; fullscreen";
+document.body.appendChild(iframe);
+
+setInterval(() => {
+  idx = (idx + 1) % slides.length;
+  iframe.src = slides[idx];
+}, delay);
+</script>
+</body>
+</html>
